@@ -83,6 +83,18 @@ func TestReplyIsRenderedSafely(t *testing.T) {
 	}
 }
 
+func TestTitleRenamesSession(t *testing.T) {
+	app := newTestApp(t)
+	app.addReply("hello")
+
+	prompt := `{"hook_event_name":"UserPromptSubmit","session_id":"a","session_title":"new name"}`
+	app.send(request("POST", "/api/hook", prompt), http.StatusNoContent)
+
+	if got := app.store.Snapshot()[0].Name; got != "new name" {
+		t.Fatalf("name %q, want %q", got, "new name")
+	}
+}
+
 func TestAttacksAreRejected(t *testing.T) {
 	app := newTestApp(t)
 

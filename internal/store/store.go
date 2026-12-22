@@ -69,11 +69,17 @@ func Open(path string) (*Store, error) {
 }
 
 // AddPrompt remembers a prompt until its reply arrives.
-func (s *Store) AddPrompt(sessionID, name, prompt string) error {
+// A non-empty title renames the session.
+func (s *Store) AddPrompt(sessionID, name, title, prompt string) error {
 	s.mu.Lock()
 	defer s.mu.Unlock()
 
-	s.touch(sessionID, name).Pending = prompt
+	session := s.touch(sessionID, name)
+	session.Pending = prompt
+
+	if title != "" {
+		session.Name = title
+	}
 
 	return s.save()
 }

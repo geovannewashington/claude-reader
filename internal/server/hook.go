@@ -14,6 +14,7 @@ type hookInput struct {
 	Event     string `json:"hook_event_name"`
 	SessionID string `json:"session_id"`
 	Cwd       string `json:"cwd"`
+	Title     string `json:"session_title"` // set by /rename
 	Prompt    string `json:"prompt"`
 	Reply     string `json:"last_assistant_message"`
 }
@@ -40,7 +41,7 @@ func (h *handler) hook(w http.ResponseWriter, r *http.Request) {
 	var err error
 	switch {
 	case in.Event == "UserPromptSubmit":
-		err = h.store.AddPrompt(in.SessionID, name, in.Prompt)
+		err = h.store.AddPrompt(in.SessionID, name, in.Title, in.Prompt)
 	case in.Event == "Stop" && in.Reply != "":
 		err = h.store.AddReply(in.SessionID, name, in.Reply)
 	}
