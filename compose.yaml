@@ -1,11 +1,15 @@
 services:
   reader:
     build: .
+    restart: unless-stopped
+
     ports:
       - "127.0.0.1:42069:42069" # localhost only
+
     volumes:
       - data:/data
-    restart: unless-stopped
+
+    # Least privilege
     read_only: true
     cap_drop: [ALL]
     security_opt: ["no-new-privileges:true"]

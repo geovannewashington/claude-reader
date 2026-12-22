@@ -1,0 +1,96 @@
+/* Page structure. All sizes are in rem, so --size scales everything. */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: var(--size, 22px);
+}
+
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font, Literata, serif);
+  line-height: 1.7;
+}
+
+header,
+nav,
+.meta {
+  font: 0.75rem/1.5 Inter, system-ui, sans-serif;
+}
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+  padding: 0.6rem 1.2rem;
+  border-bottom: 1px solid var(--line);
+}
+
+header strong {
+  margin-right: auto;
+}
+
+select,
+button {
+  font: inherit;
+  background: var(--panel);
+  color: var(--fg);
+  border: 1px solid var(--line);
+  border-radius: 0.4rem;
+  padding: 0.2rem 0.5rem;
+  cursor: pointer;
+}
+
+main {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 15rem 1fr;
+}
+
+nav {
+  background: var(--panel);
+  border-right: 1px solid var(--line);
+  padding: 0.6rem;
+  overflow-y: auto;
+}
+
+.item {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  margin-bottom: 0.2rem;
+}
+
+.item > .open {
+  flex: 1;
+  text-align: left;
+  border-color: transparent;
+  padding: 0.5rem 0.7rem;
+  overflow: hidden;
+}
+
+.item > .open.on {
+  background: var(--bg);
+  border-color: var(--line);
+}
+
+section {
+  overflow-y: auto;
+  padding: 0 1.5rem 30vh;
+}
+
+@media (max-width: 800px) {
+  main {
+    grid-template-columns: 1fr;
+    grid-template-rows: 8rem 1fr;
+  }
+}

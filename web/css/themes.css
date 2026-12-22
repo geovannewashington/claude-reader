@@ -1,0 +1,92 @@
+/* Each theme only redefines the color variables. */
+
+:root,
+[data-theme="paper"] {
+  --bg: #fbfaf7;
+  --panel: #f0eee8;
+  --fg: #262522;
+  --muted: #6f6c64;
+  --accent: #a84d27;
+  --line: #dedad0;
+}
+
+[data-theme="sepia"] {
+  --bg: #f4ecd8;
+  --panel: #eae0c6;
+  --fg: #433422;
+  --muted: #7a6a53;
+  --accent: #9a4f1c;
+  --line: #d8ccae;
+}
+
+[data-theme="solarized-light"] {
+  --bg: #fdf6e3;
+  --panel: #eee8d5;
+  --fg: #475b62;
+  --muted: #7b8a8b;
+  --accent: #1f74ad;
+  --line: #ddd6c1;
+}
+
+[data-theme="latte"] {
+  --bg: #eff1f5;
+  --panel: #e6e9ef;
+  --fg: #4c4f69;
+  --muted: #6c6f85;
+  --accent: #8839ef;
+  --line: #ccd0da;
+}
+
+[data-theme="dark"] {
+  --bg: #17181c;
+  --panel: #202228;
+  --fg: #dcdce0;
+  --muted: #8b8d98;
+  --accent: #e8956d;
+  --line: #30323a;
+}
+
+[data-theme="gruvbox"] {
+  --bg: #282828;
+  --panel: #32302f;
+  --fg: #ebdbb2;
+  --muted: #a89984;
+  --accent: #fabd2f;
+  --line: #504945;
+}
+
+[data-theme="nord"] {
+  --bg: #2e3440;
+  --panel: #3b4252;
+  --fg: #e5e9f0;
+  --muted: #a3acbd;
+  --accent: #88c0d0;
+  --line: #4c566a;
+}
+
+[data-theme="mocha"] {
+  --bg: #1e1e2e;
+  --panel: #313244;
+  --fg: #cdd6f4;
+  --muted: #a6adc8;
+  --accent: #cba6f7;
+  --line: #45475a;
+}
+
+[data-theme="tokyo-night"] {
+  --bg: #1a1b26;
+  --panel: #24283b;
+  --fg: #c0caf5;
+  --muted: #828bb8;
+  --accent: #7aa2f7;
+  --line: #3b4261;
+}
+
+[data-theme="rose-pine"] {
+  --bg: #191724;
+  --panel: #26233a;
+  --fg: #e0def4;
+  --muted: #908caa;
+  --accent: #ebbcba;
+  --line: #403d52;
+}

@@ -19,10 +19,18 @@ Add this to the `settings.json` of your Claude Code config folder
 {
   "hooks": {
     "UserPromptSubmit": [
-      { "hooks": [{ "type": "http", "url": "http://127.0.0.1:42069/api/hook", "timeout": 3 }] }
+      {
+        "hooks": [
+          { "type": "http", "url": "http://127.0.0.1:42069/api/hook", "timeout": 3 }
+        ]
+      }
     ],
     "Stop": [
-      { "hooks": [{ "type": "http", "url": "http://127.0.0.1:42069/api/hook", "timeout": 3 }] }
+      {
+        "hooks": [
+          { "type": "http", "url": "http://127.0.0.1:42069/api/hook", "timeout": 3 }
+        ]
+      }
     ]
   }
 }
@@ -40,5 +48,15 @@ Add this to the `settings.json` of your Claude Code config folder
 
 ```sh
 go test ./...
-go run .   # fonts fall back to system ones outside Docker
+go run ./cmd/claude-reader   # system fonts are used outside Docker
+```
+
+## Layout
+
+```
+cmd/claude-reader/   program entry point
+internal/server/     HTTP routes, handlers and protections
+internal/store/      sessions and replies, saved as JSON
+web/                 page, styles and scripts
+scripts/             font download used by the Docker build
 ```

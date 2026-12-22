@@ -1,0 +1,118 @@
+/* How one reply looks: its title and the rendered Markdown. */
+
+article {
+  max-width: var(--width, 68ch);
+  margin: 0 auto;
+  padding: 2rem 0;
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: break-word;
+}
+
+.title {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  margin-bottom: 1.5rem;
+  padding: 0.8rem 1rem;
+  background: var(--panel);
+  border-left: 4px solid var(--accent);
+  border-radius: 0.4rem;
+}
+
+.title > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.prompt {
+  white-space: pre-wrap;
+  max-height: 8rem;
+  overflow-y: auto;
+}
+
+.meta {
+  color: var(--muted);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  line-height: 1.3;
+  margin: 1.6em 0 0.6em;
+}
+
+h1 {
+  font-size: 1.5rem;
+}
+
+h2 {
+  font-size: 1.3rem;
+}
+
+h3 {
+  font-size: 1.12rem;
+}
+
+h4 {
+  font-size: 1rem;
+}
+
+p,
+ul,
+ol,
+pre,
+table,
+blockquote {
+  margin: 0 0 1em;
+}
+
+li {
+  margin-bottom: 0.3em;
+}
+
+a {
+  color: var(--accent);
+}
+
+blockquote {
+  padding-left: 1rem;
+  border-left: 3px solid var(--line);
+  color: var(--muted);
+}
+
+code,
+pre {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.85em;
+  background: var(--panel);
+  border-radius: 0.4rem;
+}
+
+code {
+  padding: 0.1em 0.3em;
+}
+
+pre {
+  padding: 1rem;
+  overflow-x: auto;
+  line-height: 1.55;
+  border: 1px solid var(--line);
+}
+
+pre code {
+  padding: 0;
+  font-size: 1em;
+}
+
+table {
+  display: block;
+  overflow-x: auto;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  border: 1px solid var(--line);
+  padding: 0.4rem 0.7rem;
+}
