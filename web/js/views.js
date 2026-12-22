@@ -58,6 +58,40 @@ export function sessionItem(session, isActive, onOpen) {
   return item;
 }
 
+// innerHTML is safe here: the server's Markdown renderer drops raw HTML.
+function markdownBody(html) {
+  const body = element('div', '');
+  body.innerHTML = html || '';
+
+  for (const link of body.querySelectorAll('a')) {
+    link.target = '_blank';
+    link.rel = 'noreferrer';
+  }
+
+  return body;
+}
+
+// An opened file or pasted text.
+export function documentArticle({ name, html }, onClose) {
+  const info = element('div', '');
+  info.append(
+    element('div', 'prompt', name),
+    element('div', 'meta', 'Not saved.'),
+  );
+
+  const close = element('button', '', '✕');
+  close.title = 'Close document';
+  close.onclick = onClose;
+
+  const title = element('div', 'title');
+  title.append(info, close);
+
+  const article = element('article', '');
+  article.append(title, markdownBody(html));
+
+  return article;
+}
+
 // One reply, with the prompt as its title.
 export function replyArticle(session, reply) {
   const info = element('div', '');
@@ -70,17 +104,8 @@ export function replyArticle(session, reply) {
   const path = `${sessionPath(session)}/replies/${reply.id}`;
   title.append(info, deleteButton(path, 'reply'));
 
-  // innerHTML is safe here: the server's Markdown renderer drops raw HTML.
-  const body = element('div', '');
-  body.innerHTML = reply.html || '';
-
-  for (const link of body.querySelectorAll('a')) {
-    link.target = '_blank';
-    link.rel = 'noreferrer';
-  }
-
   const article = element('article', '');
-  article.append(title, body);
+  article.append(title, markdownBody(reply.html));
 
   return article;
 }

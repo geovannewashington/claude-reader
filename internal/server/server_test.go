@@ -95,6 +95,25 @@ func TestTitleRenamesSession(t *testing.T) {
 	}
 }
 
+func TestRenderDocument(t *testing.T) {
+	app := newTestApp(t)
+
+	r := request("POST", "/api/render", "# Title\n\n<script>alert(1)</script>")
+	r.Header.Set("Content-Type", "text/markdown")
+	html := app.send(r, http.StatusOK)
+
+	if !strings.Contains(html, "<h1>Title</h1>") || strings.Contains(html, "<script") {
+		t.Fatalf("unexpected HTML: %s", html)
+	}
+	if got := len(app.store.Snapshot()); got != 0 {
+		t.Fatalf("the document was saved")
+	}
+
+	large := request("POST", "/api/render", strings.Repeat("a", maxBody+1))
+	large.Header.Set("Content-Type", "text/markdown")
+	app.send(large, http.StatusRequestEntityTooLarge)
+}
+
 func TestAttacksAreRejected(t *testing.T) {
 	app := newTestApp(t)
 

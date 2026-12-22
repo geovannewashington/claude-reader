@@ -34,8 +34,8 @@ header {
   border-bottom: 1px solid var(--line);
 }
 
-header strong {
-  margin-right: auto;
+#file-picker + label {
+  margin-left: auto;
 }
 
 select,

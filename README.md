@@ -10,6 +10,9 @@ docker compose up -d --build
 
 Open http://127.0.0.1:42069.
 
+You can also read any Markdown: use **Open file**, drop a file on the page, or
+paste text with Ctrl+V. It is not saved.
+
 ## Connect Claude Code
 
 Add this to the `settings.json` of your Claude Code config folder

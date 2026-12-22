@@ -19,6 +19,7 @@ func New(s *store.Store, webDir string) http.Handler {
 	mux.Handle("GET /", http.FileServer(http.Dir(webDir)))
 
 	mux.HandleFunc("POST /api/hook", h.hook)
+	mux.HandleFunc("POST /api/render", h.render)
 	mux.HandleFunc("GET /api/events", h.events)
 	mux.HandleFunc("GET /api/sessions", h.listSessions)
 	mux.HandleFunc("DELETE /api/sessions/{session}", h.deleteSession)
