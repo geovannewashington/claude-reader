@@ -4,7 +4,7 @@ services:
     restart: unless-stopped
 
     ports:
-      - "127.0.0.1:42069:42069" # localhost only
+      - "127.0.0.1:${READER_PORT:-42069}:42069" # localhost only
 
     volumes:
       - data:/data

@@ -8,10 +8,16 @@ Claude Code replies in the browser instead, with your own theme and font.
 ## Run
 
 ```sh
+git clone https://github.com/geovannewashington/claude-reader.git
+cd claude-reader
 docker compose up -d --build
 ```
 
 Open http://127.0.0.1:42069.
+
+If port 42069 is taken, put `READER_PORT=8080` (or any free port) in a `.env`
+file inside the repo, and use that port in the page address and in both hook
+URLs below.
 
 You can also read any Markdown: use **Open file**, drop a file on the page, or
 paste text with Ctrl+V. It is not saved. Go back with your mouse back button or
