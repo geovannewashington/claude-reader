@@ -1,6 +1,7 @@
 # Claude Reader
 
-Read Claude Code replies in the browser, with your own theme and font.
+Terminals do not fully render Markdown, so long replies are tiring to read. Read
+Claude Code replies in the browser instead, with your own theme and font.
 
 ![Claude Reader showing a reply about HTTP request flow](docs/screenshot.png)
 
@@ -77,3 +78,8 @@ internal/store/      sessions and replies, saved as JSON
 web/                 page, styles and scripts
 scripts/             font download used by the Docker build
 ```
+
+## License
+
+[Apache-2.0](LICENSE). This is an unofficial project, not affiliated with
+Anthropic.
