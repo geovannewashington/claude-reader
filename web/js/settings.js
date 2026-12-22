@@ -25,10 +25,6 @@ const settings = {
     fallback: '68ch',
     options: ['55ch', '68ch', '80ch', '100ch'],
   },
-  align: {
-    fallback: 'center',
-    options: ['center', 'left', 'justify'],
-  },
 };
 
 function apply(name, value) {
@@ -36,8 +32,6 @@ function apply(name, value) {
 
   if (name === 'theme') {
     root.dataset.theme = value;
-  } else if (name === 'align') {
-    root.dataset.align = value;
   } else if (name === 'font') {
     root.style.setProperty('--font', `"${value}"`);
   } else {
