@@ -7,8 +7,8 @@ import (
 	"os"
 	"time"
 
-	"claude-reader/internal/server"
-	"claude-reader/internal/store"
+	"github.com/geovannewashington/claude-reader/internal/server"
+	"github.com/geovannewashington/claude-reader/internal/store"
 )
 
 func main() {

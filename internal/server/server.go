@@ -4,7 +4,7 @@ package server
 import (
 	"net/http"
 
-	"claude-reader/internal/store"
+	"github.com/geovannewashington/claude-reader/internal/store"
 )
 
 type handler struct {

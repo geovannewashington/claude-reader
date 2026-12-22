@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"claude-reader/internal/store"
+	"github.com/geovannewashington/claude-reader/internal/store"
 )
 
 type testApp struct {

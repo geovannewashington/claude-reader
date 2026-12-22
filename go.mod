@@ -1,4 +1,4 @@
-module claude-reader
+module github.com/geovannewashington/claude-reader
 
 go 1.27.4
 
