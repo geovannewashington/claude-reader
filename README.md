@@ -2,6 +2,8 @@
 
 Read Claude Code replies in the browser, with your own theme and font.
 
+![Claude Reader showing a reply about HTTP request flow](docs/screenshot.png)
+
 ## Run
 
 ```sh
