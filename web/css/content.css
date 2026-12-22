@@ -121,3 +121,20 @@ td {
 li:has(> input[type="checkbox"]) {
   list-style: none;
 }
+
+.code-block {
+  position: relative;
+}
+
+.code-block .copy {
+  position: absolute;
+  top: 0.4rem;
+  right: 0.4rem;
+  font: 0.65rem/1.5 Inter, system-ui, sans-serif;
+  opacity: 0.6;
+}
+
+.code-block .copy:hover,
+.code-block .copy:focus-visible {
+  opacity: 1;
+}

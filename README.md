@@ -14,7 +14,8 @@ docker compose up -d --build
 Open http://127.0.0.1:42069.
 
 You can also read any Markdown: use **Open file**, drop a file on the page, or
-paste text with Ctrl+V. It is not saved.
+paste text with Ctrl+V. It is not saved. Go back with your mouse back button or
+Alt+Left. Code blocks have a copy button.
 
 ## Connect Claude Code
 

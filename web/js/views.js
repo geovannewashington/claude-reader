@@ -58,6 +58,27 @@ export function sessionItem(session, isActive, onOpen) {
   return item;
 }
 
+// Wraps a code block and adds a button that copies its content.
+function addCopyButton(pre) {
+  const button = element('button', 'copy', 'Copy');
+
+  button.onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(pre.textContent);
+      button.textContent = 'Copied';
+    } catch {
+      button.textContent = 'Failed';
+    }
+
+    setTimeout(() => { button.textContent = 'Copy'; }, 1500);
+  };
+
+  // The button is outside <pre>, so it does not move when the code scrolls.
+  const wrapper = element('div', 'code-block');
+  pre.replaceWith(wrapper);
+  wrapper.append(pre, button);
+}
+
 // innerHTML is safe here: the server's Markdown renderer drops raw HTML.
 function markdownBody(html) {
   const body = element('div', '');
@@ -66,6 +87,10 @@ function markdownBody(html) {
   for (const link of body.querySelectorAll('a')) {
     link.target = '_blank';
     link.rel = 'noreferrer';
+  }
+
+  for (const pre of body.querySelectorAll('pre')) {
+    addCopyButton(pre);
   }
 
   return body;
