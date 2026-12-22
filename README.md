@@ -21,20 +21,32 @@ Add this to the `settings.json` of your Claude Code config folder
     "UserPromptSubmit": [
       {
         "hooks": [
-          { "type": "http", "url": "http://127.0.0.1:42069/api/hook", "timeout": 3 }
+          {
+            "type": "command",
+            "command": "curl -sf --noproxy '*' -m 3 -o /dev/null -H 'Content-Type: application/json' --data-binary @- http://127.0.0.1:42069/api/hook || true",
+            "timeout": 5
+          }
         ]
       }
     ],
     "Stop": [
       {
         "hooks": [
-          { "type": "http", "url": "http://127.0.0.1:42069/api/hook", "timeout": 3 }
+          {
+            "type": "command",
+            "command": "curl -sf --noproxy '*' -m 3 -o /dev/null -H 'Content-Type: application/json' --data-binary @- http://127.0.0.1:42069/api/hook || true",
+            "timeout": 5
+          }
         ]
       }
     ]
   }
 }
 ```
+
+These are `command` hooks on purpose. With the Claude Code sandbox on, `http`
+hooks need `127.0.0.1` in `sandbox.network.allowedDomains`, which would also
+open it to sandboxed commands.
 
 ## Notes
 
