@@ -1,4 +1,7 @@
 // Keeps the page in sync with the server.
+//
+// Each view (a session or an opened document) is an entry in the browser
+// history, so the back and forward mouse buttons move between them.
 
 import { cancelRender, setupDocuments } from './document.js';
 import { setupSettings } from './settings.js';
@@ -7,37 +10,41 @@ import { documentArticle, emptyMessage, replyArticle, sessionItem } from './view
 const sidebar = document.querySelector('nav');
 const reader = document.querySelector('section');
 
+// Opened documents stay in memory only. The history keeps their position here.
+const documents = [];
+
 let sessions = [];
-let selectedId = null; // null follows the most recent session
+let view = { session: null, document: null }; // null session: the most recent
 let renderedKey = ''; // what the reader shows, to skip useless rebuilds
 let shownSession = null;
 let shownReply = 0; // newest reply id seen, to know when to scroll
 let latestRequest = 0;
-let openDocument = null; // shown instead of the replies
 
 function renderSidebar(active) {
   sidebar.replaceChildren(
     ...sessions.map((session) => {
-      const isActive = !openDocument && session === active;
+      const isActive = view.document === null && session === active;
 
       return sessionItem(session, isActive, () => {
-        selectedId = session.id;
-        closeDocument();
+        goTo({ session: session.id, document: null });
       });
     }),
   );
 }
 
-function render() {
-  const active = sessions.find((s) => s.id === selectedId) ?? sessions[0];
-
-  renderSidebar(active);
-
-  // New replies must not replace a document that is being read.
-  if (openDocument) {
+function renderDocument(doc) {
+  const key = `document ${view.document}`;
+  if (key === renderedKey) {
     return;
   }
+  renderedKey = key;
 
+  const close = () => goTo({ session: view.session, document: null });
+  reader.replaceChildren(documentArticle(doc, close));
+  reader.scrollTop = 0;
+}
+
+function renderReplies(active) {
   // Rebuilding would lose the text selection and the scroll of code blocks.
   const key = JSON.stringify([active?.id, active?.replies]);
   if (key === renderedKey) {
@@ -63,12 +70,36 @@ function render() {
   shownSession = active?.id;
 }
 
-function closeDocument() {
+function render() {
+  const active = sessions.find((s) => s.id === view.session) ?? sessions[0];
+  const doc = documents[view.document];
+
+  renderSidebar(active);
+
+  if (doc) {
+    renderDocument(doc);
+  } else {
+    renderReplies(active);
+  }
+}
+
+function show(newView) {
   cancelRender();
-  openDocument = null;
+  view = { session: newView.session, document: newView.document };
   renderedKey = '';
   shownSession = null;
   render();
+
+  // Return to where the reader was when leaving this view.
+  if (newView.scroll !== undefined) {
+    reader.scrollTop = newView.scroll;
+  }
+}
+
+function goTo(newView) {
+  history.replaceState({ ...view, scroll: reader.scrollTop }, '');
+  history.pushState(newView, '');
+  show(newView);
 }
 
 async function load() {
@@ -84,13 +115,17 @@ async function load() {
   render();
 }
 
-function showDocument(doc) {
-  openDocument = doc;
-  render();
-  reader.replaceChildren(documentArticle(doc, closeDocument));
-  reader.scrollTop = 0;
-}
+window.addEventListener('popstate', (event) => {
+  if (event.state) {
+    show(event.state);
+  }
+});
+
+history.replaceState(view, '');
 
 setupSettings();
-setupDocuments(showDocument);
+setupDocuments((doc) => {
+  documents.push(doc);
+  goTo({ session: view.session, document: documents.length - 1 });
+});
 new EventSource('api/events').onmessage = load;
