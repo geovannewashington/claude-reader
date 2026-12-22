@@ -116,3 +116,36 @@ td {
   border: 1px solid var(--line);
   padding: 0.4rem 0.7rem;
 }
+
+[data-align="center"] article {
+  text-align: center;
+}
+
+[data-align="center"] :is(ul, ol) {
+  padding-left: 0;
+  list-style-position: inside;
+}
+
+[data-align="center"] li > p {
+  display: inline;
+}
+
+[data-align="center"] table {
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+}
+
+/* Code is always left aligned, or indentation would break. */
+pre {
+  text-align: left;
+}
+
+[data-align="justify"] article {
+  text-align: justify;
+}
+
+/* Task lists already have a checkbox, so no bullet. */
+li:has(> input[type="checkbox"]) {
+  list-style: none;
+}

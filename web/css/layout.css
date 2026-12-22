@@ -88,6 +88,15 @@ section {
   padding: 0 1.5rem 30vh;
 }
 
+main.folded {
+  grid-template-columns: 1fr;
+  grid-template-rows: 1fr;
+}
+
+main.folded nav {
+  display: none;
+}
+
 @media (max-width: 800px) {
   main {
     grid-template-columns: 1fr;

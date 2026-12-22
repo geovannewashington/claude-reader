@@ -11,7 +11,9 @@ const settings = {
   font: {
     fallback: 'Literata',
     options: [
-      'Literata', 'Source Serif 4', 'Lora', 'Merriweather',
+      'Literata', 'Source Serif 4', 'Newsreader', 'EB Garamond',
+      'Crimson Pro', 'Libre Baskerville', 'Spectral', 'Alegreya',
+      'Gentium Book Plus', 'Lora', 'Merriweather',
       'Inter', 'IBM Plex Sans', 'Atkinson Hyperlegible', 'JetBrains Mono',
     ],
   },
@@ -23,6 +25,10 @@ const settings = {
     fallback: '68ch',
     options: ['55ch', '68ch', '80ch', '100ch'],
   },
+  align: {
+    fallback: 'center',
+    options: ['center', 'left', 'justify'],
+  },
 };
 
 function apply(name, value) {
@@ -30,6 +36,8 @@ function apply(name, value) {
 
   if (name === 'theme') {
     root.dataset.theme = value;
+  } else if (name === 'align') {
+    root.dataset.align = value;
   } else if (name === 'font') {
     root.style.setProperty('--font', `"${value}"`);
   } else {
@@ -37,7 +45,19 @@ function apply(name, value) {
   }
 }
 
+function setupSidebar() {
+  const main = document.querySelector('main');
+  main.classList.toggle('folded', localStorage.getItem('sidebar') === 'folded');
+
+  document.getElementById('toggle-sidebar').onclick = () => {
+    const folded = main.classList.toggle('folded');
+    localStorage.setItem('sidebar', folded ? 'folded' : 'open');
+  };
+}
+
 export function setupSettings() {
+  setupSidebar();
+
   for (const [name, { fallback, options }] of Object.entries(settings)) {
     const select = document.getElementById(name);
     select.append(...options.map((option) => new Option(option)));
